@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeCraft | Free Resume Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header id="siteHeader" class="site-header no-print">
+    <a href="#home" class="logo"><span class="logo-icon">R</span>ResumeCraft</a>
+    <nav id="mainNav" class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#steps">How it works</a>
+      <a href="#templates">Templates</a>
+      <a href="#builder">Builder</a>
+    </nav>
+    <a href="#builder" class="button button-dark">Build Resume</a>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section id="home" class="hero no-print">
+    <div class="hero-text">
+      <span class="badge">Free and no sign-up needed</span>
+      <h1>Let's Build Your Resume In Minutes.</h1>
+      <p>Fill in your details, pick a template and download a clean PDF. Everything stays on your own device.</p>
+      <form id="heroForm" class="hero-form">
+        <input type="text" id="heroNameInput" placeholder="Type your full name to start" aria-label="Your full name">
+        <button type="submit" class="button button-orange">Start</button>
+      </form>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="mock-avatar"></div>
+      <div class="mock-line mock-line-title"></div>
+      <div class="mock-line"></div>
+      <div class="mock-line mock-line-short"></div>
+      <div class="mock-line"></div>
+      <div class="mock-line mock-line-short"></div>
+    </div>
+  </section>
+
+  <!-- ===== Quick facts ===== -->
+  <section id="stats" class="stats no-print">
+    <div class="stat"><strong>3</strong><span>Ready templates</span></div>
+    <div class="stat"><strong>4</strong><span>Color themes</span></div>
+    <div class="stat"><strong>0</strong><span>Sign-ups needed</span></div>
+    <p class="stats-note">Built with only HTML, CSS and JavaScript.</p>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section id="steps" class="section no-print">
+    <h2 class="section-title">Three Easy Steps To<br>Get Your Resume</h2>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-icon">1</span>
+        <h3>Fill Your Details</h3>
+        <p>Add your education, projects, skills and experience in simple forms.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-icon">2</span>
+        <h3>Pick A Template</h3>
+        <p>Choose a layout and a color. The preview changes as you type.</p>
+      </article>
+      <article class="step-card step-card-highlight">
+        <span class="step-icon step-icon-orange">3</span>
+        <h3>Download Your PDF</h3>
+        <p>Press one button and save your resume as a PDF file.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Templates ===== -->
+  <section id="templates" class="section no-print">
+    <h2 class="section-title">Pick A Template</h2>
+    <p class="section-subtitle">You can switch any time. Your details stay the same.</p>
+    <div class="template-grid">
+      <article class="template-card">
+        <div class="template-thumb template-thumb-classic"></div>
+        <h3>Classic</h3>
+        <p>Centered heading with clean lines. Safe for any job.</p>
+        <button type="button" class="button button-orange" data-template="classic">Use Classic</button>
+      </article>
+      <article class="template-card">
+        <div class="template-thumb template-thumb-modern"></div>
+        <h3>Modern</h3>
+        <p>Bold color banner at the top. Good for tech roles.</p>
+        <button type="button" class="button button-orange" data-template="modern">Use Modern</button>
+      </article>
+      <article class="template-card">
+        <div class="template-thumb template-thumb-minimal"></div>
+        <h3>Minimal</h3>
+        <p>Plain and quiet. Lets your work do the talking.</p>
+        <button type="button" class="button button-orange" data-template="minimal">Use Minimal</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Builder (form + live preview) ===== -->
+  <section id="builder" class="section builder">
+    <h2 class="section-title no-print">Build Your Resume</h2>
+    <div class="builder-layout">
+
+      <form id="resumeForm" class="form-column no-print" novalidate>
+
+        <div class="form-card">
+          <h3>Personal Details</h3>
+          <div class="field-row">
+            <label class="field"><span>Full name *</span>
+              <input type="text" id="fullName" placeholder="Neha Verma">
+              <small class="error" id="fullNameError"></small>
+            </label>
+            <label class="field"><span>Job title</span>
+              <input type="text" id="jobTitle" placeholder="Junior Web Developer">
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Email *</span>
+              <input type="email" id="email" placeholder="name@example.com">
+              <small class="error" id="emailError"></small>
+            </label>
+            <label class="field"><span>Phone *</span>
+              <input type="tel" id="phone" placeholder="9876543210">
+              <small class="error" id="phoneError"></small>
+            </label>
+          </div>
+          <label class="field"><span>City</span>
+            <input type="text" id="city" placeholder="Lucknow, Uttar Pradesh">
+          </label>
+          <label class="field"><span>Career objective</span>
+            <textarea id="summary" rows="4" placeholder="Two or three lines about your goal and strengths."></textarea>
+          </label>
+        </div>
+
+        <div class="form-card">
+          <h3>Education</h3>
+          <div id="educationList"></div>
+          <button type="button" class="button button-light" data-add-section="education">+ Add education</button>
+        </div>
+
+        <div class="form-card">
+          <h3>Projects</h3>
+          <div id="projectsList"></div>
+          <button type="button" class="button button-light" data-add-section="projects">+ Add project</button>
+        </div>
+
+        <div class="form-card">
+          <h3>Experience</h3>
+          <div id="experienceList"></div>
+          <button type="button" class="button button-light" data-add-section="experience">+ Add experience</button>
+        </div>
+
+        <div class="form-card">
+          <h3>Skills, Certifications and Achievements</h3>
+          <label class="field"><span>Skills (separate with commas)</span>
+            <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, Git">
+          </label>
+          <label class="field"><span>Certifications (one per line)</span>
+            <textarea id="certifications" rows="3"></textarea>
+          </label>
+          <label class="field"><span>Achievements (one per line)</span>
+            <textarea id="achievements" rows="3"></textarea>
+          </label>
+        </div>
+      </form>
+
+      <div class="preview-column">
+        <div class="preview-toolbar no-print">
+          <div id="templateButtons" class="toolbar-group">
+            <button type="button" class="choice-button" data-template="classic">Classic</button>
+            <button type="button" class="choice-button" data-template="modern">Modern</button>
+            <button type="button" class="choice-button" data-template="minimal">Minimal</button>
+          </div>
+          <div id="colorSwatches" class="toolbar-group">
+            <button type="button" class="swatch" data-color="#3a6746" style="background:#3a6746" aria-label="Green theme"></button>
+            <button type="button" class="swatch" data-color="#f26b21" style="background:#f26b21" aria-label="Orange theme"></button>
+            <button type="button" class="swatch" data-color="#2b5fd9" style="background:#2b5fd9" aria-label="Blue theme"></button>
+            <button type="button" class="swatch" data-color="#222222" style="background:#222222" aria-label="Charcoal theme"></button>
+          </div>
+        </div>
+
+        <article id="resumePreview" class="resume template-classic"></article>
+
+        <div class="preview-actions no-print">
+          <button type="button" id="downloadButton" class="button button-orange">Download PDF</button>
+          <button type="button" id="clearButton" class="button button-light">Clear all</button>
+          <p id="statusMessage" class="status-message"></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Call to action ===== -->
+  <section id="callToAction" class="call-to-action no-print">
+    <h2>Ready to apply?</h2>
+    <p>Check your preview once, then save it as a PDF.</p>
+    <a href="#builder" class="button button-orange">Go to builder</a>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer id="siteFooter" class="site-footer no-print">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo"><span class="logo-icon">R</span>ResumeCraft</a>
+        <p>A free resume builder made with HTML, CSS and JavaScript. Your data never leaves your browser.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="#steps">How it works</a>
+        <a href="#templates">Templates</a>
+        <a href="#builder">Builder</a>
+      </div>
+      <div>
+        <h4>Minor Project</h4>
+        <p>Abdul Shayan and Anjali Sharma<br>BCA Final Year, Future University, Bareilly<br>Guide: Raj Kumar Singh</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 ResumeCraft. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
